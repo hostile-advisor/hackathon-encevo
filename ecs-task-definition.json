@@ -1,0 +1,88 @@
+{
+  "family": "fastapi-athena-task",
+  "networkMode": "awsvpc",
+  "requiresCompatibilities": ["FARGATE"],
+  "cpu": "256",
+  "memory": "512",
+  "executionRoleArn": "arn:aws:iam::YOUR_ACCOUNT_ID:role/ecsTaskExecutionRole",
+  "taskRoleArn": "arn:aws:iam::YOUR_ACCOUNT_ID:role/ecsTaskRole",
+  "containerDefinitions": [
+    {
+      "name": "fastapi-athena-container",
+      "image": "YOUR_ACCOUNT_ID.dkr.ecr.us-west-2.amazonaws.com/fastapi-athena:latest",
+      "portMappings": [
+        {
+          "containerPort": 8000,
+          "protocol": "tcp"
+        }
+      ],
+      "essential": true,
+      "environment": [
+        {
+          "name": "PROJECT_NAME",
+          "value": "FastAPI Application"
+        },
+        {
+          "name": "VERSION",
+          "value": "1.0.0"
+        },
+        {
+          "name": "DESCRIPTION",
+          "value": "A FastAPI application with AWS Athena"
+        },
+        {
+          "name": "HOST",
+          "value": "0.0.0.0"
+        },
+        {
+          "name": "PORT",
+          "value": "8000"
+        },
+        {
+          "name": "DEBUG",
+          "value": "false"
+        },
+        {
+          "name": "AWS_REGION",
+          "value": "us-west-2"
+        },
+        {
+          "name": "AWS_ACCESS_KEY_ID",
+          "value": "YOUR_AWS_ACCESS_KEY_ID"
+        },
+        {
+          "name": "AWS_SECRET_ACCESS_KEY",
+          "value": "YOUR_AWS_SECRET_ACCESS_KEY"
+        },
+        {
+          "name": "ATHENA_DATABASE",
+          "value": "peak_pilot"
+        },
+        {
+          "name": "ATHENA_TABLE",
+          "value": "token_and_loadcurve"
+        },
+        {
+          "name": "ATHENA_CATALOG",
+          "value": "awsdatacatalog"
+        },
+        {
+          "name": "ATHENA_OUTPUT_LOCATION",
+          "value": "s3://query-results-wth"
+        },
+        {
+          "name": "ATHENA_WORKGROUP",
+          "value": "athenaSQL"
+        }
+      ],
+      "logConfiguration": {
+        "logDriver": "awslogs",
+        "options": {
+          "awslogs-group": "/ecs/fastapi-athena",
+          "awslogs-region": "us-west-2",
+          "awslogs-stream-prefix": "ecs"
+        }
+      }
+    }
+  ]
+}
